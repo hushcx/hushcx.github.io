@@ -186,18 +186,6 @@ a {
     clip-path: var(--chamfer);
 }
 
-/* The beat ripple: one canvas pixel per 4px LED cell of the grid below, scaled up without smoothing. */
-.ripple {
-    position: absolute;
-    inset: 2px;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    clip-path: var(--chamfer);
-    image-rendering: pixelated;
-    mix-blend-mode: screen;
-    pointer-events: none;
-}
-
 .sticker {
     position: absolute;
     top: -9px;
