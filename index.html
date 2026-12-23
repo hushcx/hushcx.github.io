@@ -34,7 +34,7 @@
         <symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
     </svg>
 
-    <!-- Seamless 4-bar loop rendered with optix (Neon Edges, "HUSH"). -->
+    <!-- Seamless 4-bar loop at 147 BPM rendered with optix (Neon Edges, "HUSH"). -->
     <video class="bg" src="assets/video/hush-loop.mp4" poster="assets/images/hush-loop-poster.jpg"
         autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback
         preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -49,7 +49,7 @@
     <div class="shade" aria-hidden="true"></div>
 
     <div class="ticker" aria-hidden="true">
-        <div class="ticker-track"><span>hushsucks ✦ bad dog ✦ 124 bpm ✦ 24/7 fursona radio ✦&nbsp;</span></div>
+        <div class="ticker-track"><span>hushsucks ✦ bad dog ✦ 147 bpm ✦&nbsp;</span></div>
     </div>
 
     <main class="page">
@@ -88,7 +88,7 @@
     </main>
 
     <div class="ticker ticker-rev" aria-hidden="true">
-        <div class="ticker-track"><span>awoo ✦ hush.cx ✦ party.hush.cx ✦ rendered with optix ✦&nbsp;</span></div>
+        <div class="ticker-track"><span>awoo ✦ hush.cx ✦ rendered with optix ✦&nbsp;</span></div>
     </div>
 
     <script>
@@ -101,14 +101,14 @@
             track.append(span.cloneNode(true));
         }
 
-        // Beat clock: the background loop is exactly 4 bars at 124 BPM, so its playback time is the beat clock
+        // Beat clock: the background loop is exactly 4 bars at 147 BPM, so its playback time is the beat clock
         // (the wall clock while the video isn't playing: autoplay blocked, loading). --kick (1 on the beat,
         // decaying to 0) drives the sticker and the ON AIR light.
         (() => {
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const root = document.documentElement;
             const video = document.querySelector('.bg');
-            const spb = 60 / 124;
+            const spb = 60 / 147;
             const tick = (now) => {
                 const t = video.paused || video.readyState < 2 ? now / 1000 : video.currentTime;
                 const beats = t / spb;
