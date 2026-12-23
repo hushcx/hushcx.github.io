@@ -103,7 +103,7 @@
 
         // Beat clock: the background loop is exactly 4 bars at 147 BPM, so its playback time is the beat clock
         // (the wall clock while the video isn't playing: autoplay blocked, loading). --kick (1 on the beat,
-        // decaying to 0) drives the sticker and the ON AIR light.
+        // decaying to 0) drives the ON AIR light.
         (() => {
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const root = document.documentElement;
