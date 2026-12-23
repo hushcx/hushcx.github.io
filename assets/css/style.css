@@ -198,19 +198,6 @@ a {
     pointer-events: none;
 }
 
-/* LED pixel grid and scanlines over the avatar. */
-.frame::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    clip-path: var(--chamfer);
-    pointer-events: none;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.4) 1px, transparent 1px) 0 0 / 4px 4px,
-        linear-gradient(90deg, rgba(0, 0, 0, 0.4) 1px, transparent 1px) 0 0 / 4px 4px,
-        linear-gradient(transparent 50%, rgba(46, 196, 182, 0.08) 50%) 0 0 / 100% 2px;
-}
-
 .sticker {
     position: absolute;
     top: -9px;
@@ -305,35 +292,23 @@ a {
     color: rgba(0, 0, 0, 0.65);
 }
 
-.track:hover .title,
-.track:focus-visible .title {
-    text-shadow: 2px 0 var(--pink), -2px 0 #fff;
-    animation: jitter 0.3s steps(3) infinite;
+/* ---------- Projects: beside the avatar ---------- */
+
+.side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-@keyframes jitter {
-    0% {
-        transform: translate(0, 0);
-    }
-    25% {
-        transform: translate(-2px, 1px) skewX(-6deg);
-    }
-    50% {
-        transform: translate(2px, -1px);
-    }
-    75% {
-        transform: translate(-1px, 0) skewX(4deg);
-    }
-}
-
-/* ---------- sonaparty: the broadcast panel ---------- */
-
+/* sonaparty: a small broadcast panel. */
 .onair {
     position: relative;
     display: block;
-    padding: 18px 18px 16px;
-    background: linear-gradient(135deg, rgba(60, 8, 18, 0.85), rgba(10, 4, 6, 0.85));
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    padding: 12px 12px 10px;
+    background: linear-gradient(135deg, rgba(60, 8, 18, 0.9), rgba(10, 4, 6, 0.9));
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
     transition: background-color 0.15s;
 }
 
@@ -344,19 +319,19 @@ a {
     top: 0;
     left: 0;
     right: 0;
-    height: 6px;
-    background: repeating-linear-gradient(-45deg, var(--red) 0 8px, #000 8px 16px);
+    height: 4px;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 6px, #000 6px 12px);
 }
 
 .onair-bar {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     color: var(--red);
-    font-size: 0.72rem;
+    font-size: 0.6rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
 }
 
 .onair-247 {
@@ -365,79 +340,80 @@ a {
 }
 
 .led {
-    width: 10px;
-    height: 10px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--red);
     opacity: calc(0.3 + var(--kick) * 0.7);
-    box-shadow: 0 0 calc(4px + var(--kick) * 14px) var(--red);
+    box-shadow: 0 0 calc(3px + var(--kick) * 10px) var(--red);
 }
 
 .onair-name {
     display: block;
-    margin: 8px 0 0;
-    font: 900 clamp(2rem, 11vw, 2.9rem) / 1 var(--display);
+    margin-top: 6px;
+    font: 900 clamp(0.9rem, 4.8vw, 1.4rem) / 1 var(--display);
     text-transform: uppercase;
     letter-spacing: -0.02em;
-    text-shadow: 3px 0 var(--red);
-}
-
-.onair:hover .onair-name,
-.onair:focus-visible .onair-name {
-    animation: jitter 0.3s steps(3) infinite;
-    text-shadow: 3px 0 var(--red), -3px 0 var(--teal);
+    text-shadow: 2px 0 var(--red);
 }
 
 .onair:hover,
 .onair:focus-visible {
-    background: linear-gradient(135deg, rgba(110, 12, 32, 0.9), rgba(20, 4, 8, 0.9));
+    background: linear-gradient(135deg, rgba(110, 12, 32, 0.95), rgba(20, 4, 8, 0.95));
 }
 
-/* ---------- optix one-liner ---------- */
-
+/* optix: a one-liner under it. */
 .optix {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.optix-top {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 4px 2px;
-    color: var(--muted);
-    font-size: 0.78rem;
+    gap: 8px;
 }
 
-.optix svg {
+.optix-top svg {
     flex: none;
-    width: 18px;
-    height: 16px;
+    width: 16px;
+    height: 14px;
     fill: var(--teal);
-}
-
-.optix span {
-    flex: 1;
 }
 
 .optix b {
     color: var(--teal);
-    font-family: var(--display);
-    font-weight: 800;
+    font: 800 0.85rem/1 var(--display);
     text-transform: uppercase;
-    margin-right: 6px;
 }
 
 .optix .arrow {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
+    margin-left: auto;
     fill: currentColor;
     transform: rotate(-45deg);
     transition: transform 0.15s;
 }
 
+.optix-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    text-transform: none;
+}
+
 .optix:hover,
 .optix:focus-visible {
+    border-color: var(--teal);
     color: var(--fg);
 }
 
 .optix:hover .arrow {
-    transform: rotate(-45deg) translateX(3px);
+    transform: rotate(-45deg) translateX(2px);
 }
 
 :focus-visible {
@@ -445,10 +421,19 @@ a {
     outline-offset: 2px;
 }
 
-/* Narrow phones: drop the handles so titles keep their size. */
+/* Narrow phones: drop the handles so titles keep their size; a smaller avatar leaves the projects room. */
 @media (max-width: 359px) {
     .meta {
         display: none;
+    }
+
+    .avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .deck-body {
+        gap: 12px;
     }
 
     .track {
@@ -458,9 +443,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
     .ticker-track,
-    .name,
-    .track:hover .title,
-    .onair:hover .onair-name {
+    .name {
         animation: none;
     }
 }
