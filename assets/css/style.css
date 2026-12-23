@@ -208,27 +208,16 @@ a {
     text-transform: uppercase;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     transform: rotate(-12deg);
-    animation: wiggle 3.2s infinite;
+    /* Tail wag: lingers at each side, swings fast through the middle; one swing every 2 beats at 147 BPM. */
+    animation: wag 0.816s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
 }
 
-/* A slow twist that overshoots a little at each end, like a sticker on a spring. */
-@keyframes wiggle {
-    0%,
-    100% {
-        transform: rotate(-12deg);
-        animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes wag {
+    from {
+        transform: rotate(-16deg);
     }
-    30% {
-        transform: rotate(-3deg) translateY(-1px);
-        animation-timing-function: ease-in-out;
-    }
-    50% {
-        transform: rotate(-12deg);
-        animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    80% {
-        transform: rotate(-19deg) translateY(1px);
-        animation-timing-function: ease-in-out;
+    to {
+        transform: rotate(-8deg);
     }
 }
 
