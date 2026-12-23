@@ -9,9 +9,8 @@
     --line: rgba(255, 255, 255, 0.14);
     --display: "Unbounded", "Arial Black", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    /* Set every frame by the beat clock in index.html: --kick 1 on the beat decaying to 0, --pos 0 → 1 per 4-bar loop. */
+    /* Set every frame by the beat clock in index.html: 1 on the beat, decaying to 0. */
     --kick: 0;
-    --pos: 0;
     --chamfer: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
     color-scheme: dark;
 }
@@ -167,9 +166,8 @@ a {
 .screen {
     position: relative;
     flex: none;
-    transform: scale(calc(1 + var(--kick) * 0.05));
     /* drop-shadow, not box-shadow: it follows the chamfered clip instead of being cut by it. */
-    filter: drop-shadow(0 0 calc(6px + var(--kick) * 16px) rgba(46, 196, 182, 0.65));
+    filter: drop-shadow(0 0 8px rgba(46, 196, 182, 0.5));
 }
 
 /* Chamfered teal border: the frame's background shows around the clipped avatar. */
@@ -186,7 +184,18 @@ a {
     height: 124px;
     object-fit: cover;
     clip-path: var(--chamfer);
-    filter: brightness(calc(1 + var(--kick) * 0.35)) saturate(calc(1 + var(--kick) * 0.5));
+}
+
+/* The beat ripple: one canvas pixel per 4px LED cell of the grid below, scaled up without smoothing. */
+.ripple {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    clip-path: var(--chamfer);
+    image-rendering: pixelated;
+    mix-blend-mode: screen;
+    pointer-events: none;
 }
 
 /* LED pixel grid and scanlines over the avatar. */
@@ -216,109 +225,25 @@ a {
     transform: rotate(-12deg) scale(calc(1 + var(--kick) * 0.15));
 }
 
-.readout {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0;
-}
-
-.readout dt {
-    color: var(--muted);
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
-}
-
-.readout dd {
-    margin: 2px 0 0;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-}
-
-.readout .bpm {
-    color: var(--teal);
-    font: 900 2rem/1 var(--display);
-    letter-spacing: -0.02em;
-    text-shadow: 0 0 calc(6px + var(--kick) * 18px) rgba(46, 196, 182, 0.7);
-}
-
-.split {
-    display: flex;
-    gap: 22px;
-}
-
-.leds {
-    display: flex;
-    gap: 4px;
-}
-
-.leds i {
-    width: 18px;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.14);
-}
-
-[data-beat="0"] .leds i:nth-child(1) {
-    background: var(--pink);
-    box-shadow: 0 0 10px var(--pink);
-}
-
-[data-beat="1"] .leds i:nth-child(2),
-[data-beat="2"] .leds i:nth-child(3),
-[data-beat="3"] .leds i:nth-child(4) {
-    background: var(--teal);
-    box-shadow: 0 0 10px var(--teal);
-}
-
-/* The 16 beats of the loop as a stepped strip (the mask cuts the gaps); the fill is the playhead. */
-.phrase {
-    position: relative;
-    height: 6px;
-    margin: 0 12px 14px;
-    background: rgba(255, 255, 255, 0.14);
-    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / calc(100% / 16) 100%;
-    mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / calc(100% / 16) 100%;
-}
-
-.phrase i {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: calc(var(--pos) * 100%);
-    background: var(--teal);
-}
-
 .name {
-    margin: 16px 0 6px;
-    font: 900 clamp(3.6rem, 22vw, 6.5rem) / 0.85 var(--display);
+    margin: 16px 0 0;
+    font: 900 2.25rem/1 var(--display);
     text-transform: uppercase;
-    letter-spacing: -0.03em;
-    text-shadow:
-        calc(2px + var(--kick) * 7px) 0 var(--pink),
-        calc(-2px - var(--kick) * 7px) 0 var(--teal),
-        0 6px 30px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.02em;
+    text-shadow: 2px 0 var(--pink), -2px 0 var(--teal), 0 4px 20px rgba(0, 0, 0, 0.6);
+    animation: split 7s ease-in-out infinite;
 }
 
-.tag {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    text-shadow: 0 0 6px #000, 0 0 12px #000;
-}
-
-.rec {
-    color: var(--red);
-    font-weight: 700;
-    animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink {
+/* The colour split drifts slowly from side to side and turns a little vertical on the way. */
+@keyframes split {
+    25% {
+        text-shadow: 0 2px var(--pink), 0 -2px var(--teal), 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
     50% {
-        opacity: 0.25;
+        text-shadow: -2px 0 var(--pink), 2px 0 var(--teal), 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+    75% {
+        text-shadow: 0 -2px var(--pink), 0 2px var(--teal), 0 4px 20px rgba(0, 0, 0, 0.6);
     }
 }
 
@@ -450,26 +375,11 @@ a {
 
 .onair-name {
     display: block;
-    margin: 8px 0 6px;
+    margin: 8px 0 0;
     font: 900 clamp(2rem, 11vw, 2.9rem) / 1 var(--display);
     text-transform: uppercase;
     letter-spacing: -0.02em;
     text-shadow: 3px 0 var(--red);
-}
-
-.onair-sub {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--fg);
-    font-size: 0.78rem;
-}
-
-.onair-sub svg {
-    flex: none;
-    width: 18px;
-    height: 16px;
-    fill: var(--pink);
 }
 
 .onair:hover .onair-name,
@@ -548,7 +458,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
     .ticker-track,
-    .rec,
+    .name,
     .track:hover .title,
     .onair:hover .onair-name {
         animation: none;
